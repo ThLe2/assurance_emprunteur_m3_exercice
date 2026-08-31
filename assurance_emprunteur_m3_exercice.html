@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercice d'entraînement — module 3</title><style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;
+ -webkit-user-select:none;-moz-user-select:none;user-select:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+.consigne{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:26px 0 8px;font-size:15px}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.etiq{display:inline-block;background:var(--prune-clair);color:var(--prune-fonce);font-size:11.5px;
+ letter-spacing:.09em;text-transform:uppercase;padding:3px 10px;border-radius:11px;font-weight:700;margin-bottom:10px}
+.enonce{font-weight:700;color:var(--vert);font-size:16.5px;margin:0 0 12px}
+.scenario{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:14px 16px;margin:0 0 14px;font-size:15px}
+.opts{list-style:none;margin:0;padding:0}
+.opts li{margin:7px 0}
+.opts label{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border:1.5px solid var(--filet);
+ border-radius:8px;cursor:pointer;background:#fff;transition:border-color .12s,background .12s}
+.opts label:hover{border-color:var(--accent);background:#FDF9FC}
+.opts input{margin-top:4px;accent-color:var(--prune);flex:0 0 auto}
+.opts label.bonne{border-color:var(--ok);background:#F1F8F3}
+.opts label.mauvaise{border-color:var(--ko);background:#FBF2F2}
+.fb{margin-top:14px;padding:13px 16px;border-radius:8px;font-size:14.7px;display:none}
+.fb.on{display:block}
+.fb.j{background:#F1F8F3;border-left:4px solid var(--ok)}
+.fb.n{background:#FBF2F2;border-left:4px solid var(--ko)}
+.fb .verdict{font-weight:800;display:block;margin-bottom:5px}
+.fb.j .verdict{color:var(--ok)}.fb.n .verdict{color:var(--ko)}
+.ref{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--gris-moyen);font-style:italic}
+button{font-family:inherit;font-size:15px;font-weight:800;border:0;border-radius:8px;padding:12px 22px;cursor:pointer}
+button.principal{background:var(--prune);color:#fff}
+button.principal:hover{background:var(--prune-fonce)}
+button.principal:disabled{background:#D9CBD5;color:#fff;cursor:not-allowed}
+button.secondaire{background:#fff;color:var(--prune-fonce);border:1.5px solid var(--prune)}
+.barre-actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 0}
+.bilan{display:none;margin:28px 0 0;border-radius:12px;overflow:hidden;border:1px solid var(--filet);background:#fff}
+.bilan.on{display:block}
+.bilan .tete{padding:20px 24px;color:#fff;text-align:center}
+.bilan .tete .pct{font-family:Georgia,serif;font-size:40px;font-weight:700;line-height:1}
+.bilan .tete .lib{font-size:14px;letter-spacing:.11em;text-transform:uppercase;margin-top:6px;opacity:.92}
+.bilan .corps{padding:18px 24px;font-size:15px}
+.progression{height:7px;background:var(--filet);border-radius:4px;overflow:hidden;margin:22px 0 4px}
+.progression i{display:block;height:100%;background:var(--prune);width:0;transition:width .3s}
+.compteur{font-size:12.5px;color:var(--gris-moyen);text-align:right}
+input[type=number]{font-family:inherit;font-size:15.5px;padding:9px 12px;border:1.5px solid var(--filet);
+ border-radius:8px;background:#fff;color:var(--vert);font-weight:700;width:130px;
+ -webkit-user-select:text;-moz-user-select:text;user-select:text}
+input:focus{outline:0;border-color:var(--accent)}
+input.bon{border-color:var(--ok);background:#F1F8F3}
+input.faux{border-color:var(--ko);background:#FBF2F2}
+.ligne-reponse{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.ligne-reponse .unite{font-size:14.5px;color:var(--gris-moyen)}
+.reserve{display:flex;flex-wrap:wrap;gap:9px;padding:16px;background:#fff;border:1.5px dashed var(--accent);
+ border-radius:10px;min-height:64px;align-content:flex-start}
+.jeton{background:var(--prune-clair);border:1.5px solid var(--accent);color:var(--prune-fonce);
+ padding:8px 13px;border-radius:20px;font-size:14.3px;font-weight:700;cursor:grab;line-height:1.35}
+.jeton.actif{background:var(--prune);color:#fff;border-color:var(--prune-fonce);box-shadow:0 0 0 3px rgba(140,30,112,.18)}
+.jeton.bon{background:#EAF5EE;border-color:var(--ok);color:#1E5334}
+.jeton.faux{background:#FBF2F2;border-color:var(--ko);color:#8C2626}
+.zones{display:grid;gap:14px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.zone{background:#fff;border:1.5px solid var(--filet);border-radius:10px;padding:12px 14px;min-height:120px}
+.zone.survol{border-color:var(--prune);background:#FDF7FB}
+.zone h4{margin:0 0 4px;font-family:Georgia,serif;font-size:15.5px;color:var(--prune-fonce)}
+.zone .desc{font-size:12.7px;color:var(--gris-moyen);margin:0 0 10px;line-height:1.4}
+.zone .depot{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.aide{font-size:13.6px;color:var(--gris-moyen);margin-top:10px;font-style:italic}
+footer.pied{text-align:center;font-size:12.4px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:560px){h1{font-size:22px}.carte{padding:16px 15px}.wrap{padding:0 13px 44px}}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">IOBSP Niveau 2 · Journée 10 <span>/</span> Les assurances emprunteurs — Module 3</div><h1>Exercice d'entraînement — module 3</h1><p class="sous">3 activités · contrat groupe ou individuel · non noté · environ 18 min</p>
+</div></header>
+<div class="wrap">
+<div class="consigne"><b>🎯 Exercice d'entraînement.</b> Trois activités : distinguer les deux types de contrats, trancher huit situations, vérifier six énoncés. Le point aveugle du module : <b>l'assiette de calcul</b> — à taux identique, elle vaut plus de 6 000 € d'écart. Aucune note n'est conservée et rien n'est à déposer.</div>
+<div class="progression"><i id="jauge"></i></div>
+<div class="compteur" id="compteur">0 / 20 réponses</div>
+<div class="carte"><span class="etiq">Activité 1 — Groupe ou individuel ?</span><div class="scenario">Six caractéristiques à rattacher au bon type de contrat.</div><div class="reserve" id="reserve"><div class="jeton" draggable="true" data-id="j1">Souscrit par la banque, l&#x27;emprunteur y adhère</div><div class="jeton" draggable="true" data-id="j2">Tarification par tranche d&#x27;âge</div><div class="jeton" draggable="true" data-id="j3">Garanties standardisées, identiques pour tous</div><div class="jeton" draggable="true" data-id="j4">Tarif établi selon l&#x27;âge exact, la santé et la profession</div><div class="jeton" draggable="true" data-id="j5">On parle de délégation d&#x27;assurance</div><div class="jeton" draggable="true" data-id="j6">Deux entités distinctes à gérer</div></div><p class="aide">Faites glisser les étiquettes, ou touchez une étiquette puis la colonne.</p><div class="zones deux"><div class="zone" data-zone="grp"><h4>Le contrat de groupe</h4><p class="desc">Souscrit par la banque</p><div class="depot"></div></div><div class="zone" data-zone="ind"><h4>Le contrat individuel</h4><p class="desc">Souscrit auprès d'un assureur extérieur</p><div class="depot"></div></div></div><div class="fb" id="fbT"></div></div>
+<div class="carte"><span class="etiq">Activité 2 — Huit situations</span><div class="scenario">De la mutualisation au point de bascule.</div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Qu&#x27;est-ce que la mutualisation dans un contrat de groupe ?</p><ul class="opts"><li><label id="cl0_0"><input type="radio" name="ca0" value="0"><span>Chaque emprunteur est tarifé selon son propre risque</span></label></li><li><label id="cl0_1"><input type="radio" name="ca0" value="1"><span>Le risque est réparti sur l&#x27;ensemble des adhérents, avec une tarification par grandes tranches</span></label></li><li><label id="cl0_2"><input type="radio" name="ca0" value="2"><span>Les garanties sont partagées entre plusieurs assureurs</span></label></li><li><label id="cl0_3"><input type="radio" name="ca0" value="3"><span>La prime est partagée entre l&#x27;emprunteur et la banque</span></label></li></ul><div class="fb" id="fca0"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Qui la mutualisation avantage-t-elle ?</p><ul class="opts"><li><label id="cl1_0"><input type="radio" name="ca1" value="0"><span>Les emprunteurs jeunes et en bonne santé</span></label></li><li><label id="cl1_1"><input type="radio" name="ca1" value="1"><span>Les profils à risque : âge élevé, métier exposé, antécédents de santé</span></label></li><li><label id="cl1_2"><input type="radio" name="ca1" value="2"><span>Tous les emprunteurs de façon égale</span></label></li><li><label id="cl1_3"><input type="radio" name="ca1" value="3"><span>Uniquement les non-fumeurs</span></label></li></ul><div class="fb" id="fca1"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Quelles sont les deux assiettes possibles de calcul d&#x27;une prime ?</p><ul class="opts"><li><label id="cl2_0"><input type="radio" name="ca2" value="0"><span>Le taux nominal et le TAEG</span></label></li><li><label id="cl2_1"><input type="radio" name="ca2" value="1"><span>Le capital initial et le capital restant dû</span></label></li><li><label id="cl2_2"><input type="radio" name="ca2" value="2"><span>La mensualité et le coût total</span></label></li><li><label id="cl2_3"><input type="radio" name="ca2" value="3"><span>La quotité et la durée</span></label></li></ul><div class="fb" id="fca2"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Deux contrats affichent 0,30 %. L&#x27;un se calcule sur le capital initial, l&#x27;autre sur le capital restant dû. Sur 250 000 € sur 20 ans, quel est l&#x27;écart ?</p><ul class="opts"><li><label id="cl3_0"><input type="radio" name="ca3" value="0"><span>Aucun, le taux est identique</span></label></li><li><label id="cl3_1"><input type="radio" name="ca3" value="1"><span>6 321 € : 15 000 € contre 8 679 €</span></label></li><li><label id="cl3_2"><input type="radio" name="ca3" value="2"><span>750 €</span></label></li><li><label id="cl3_3"><input type="radio" name="ca3" value="3"><span>Cela dépend du taux du prêt</span></label></li></ul><div class="fb" id="fca3"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Que faut-il comparer entre deux propositions d&#x27;assurance ?</p><ul class="opts"><li><label id="cl4_0"><input type="radio" name="ca4" value="0"><span>Les taux affichés</span></label></li><li><label id="cl4_1"><input type="radio" name="ca4" value="1"><span>Les coûts totaux sur toute la durée du prêt</span></label></li><li><label id="cl4_2"><input type="radio" name="ca4" value="2"><span>Les cotisations de la première année</span></label></li><li><label id="cl4_3"><input type="radio" name="ca4" value="3"><span>Le nombre de garanties incluses</span></label></li></ul><div class="fb" id="fca4"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Un client de 52 ans, artisan, avec un antécédent de santé, vous demande s&#x27;il doit chercher une délégation. Que lui répondez-vous ?</p><ul class="opts"><li><label id="cl5_0"><input type="radio" name="ca5" value="0"><span>Oui systématiquement, la délégation est toujours moins chère</span></label></li><li><label id="cl5_1"><input type="radio" name="ca5" value="1"><span>Son profil est plutôt protégé par la mutualisation, mais il faut faire chiffrer pour en être sûr</span></label></li><li><label id="cl5_2"><input type="radio" name="ca5" value="2"><span>Non, la délégation lui est interdite</span></label></li><li><label id="cl5_3"><input type="radio" name="ca5" value="3"><span>Il doit attendre la fin de son prêt</span></label></li></ul><div class="fb" id="fca5"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Un contrat individuel affiche 0,68 % sur capital restant dû, un contrat de groupe 0,52 % sur capital initial. Lequel est le moins cher sur 250 000 € sur 20 ans ?</p><ul class="opts"><li><label id="cl6_0"><input type="radio" name="ca6" value="0"><span>Le contrat de groupe, son taux est plus bas</span></label></li><li><label id="cl6_1"><input type="radio" name="ca6" value="1"><span>Le contrat individuel : 19 672 € contre 26 000 €, malgré un taux affiché supérieur</span></label></li><li><label id="cl6_2"><input type="radio" name="ca6" value="2"><span>Ils reviennent au même</span></label></li><li><label id="cl6_3"><input type="radio" name="ca6" value="3"><span>Impossible à déterminer</span></label></li></ul><div class="fb" id="fca6"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Sur quoi porte le module 4 de cette journée ?</p><ul class="opts"><li><label id="cl7_0"><input type="radio" name="ca7" value="0"><span>La comparaison entre contrat groupe et contrat individuel</span></label></li><li><label id="cl7_1"><input type="radio" name="ca7" value="1"><span>Le DROIT de choisir son assurance et de la changer, de la loi Lagarde à la loi Lemoine</span></label></li><li><label id="cl7_2"><input type="radio" name="ca7" value="2"><span>La tarification du risque</span></label></li><li><label id="cl7_3"><input type="radio" name="ca7" value="3"><span>Les garanties et les exclusions</span></label></li></ul><div class="fb" id="fca7"></div></div></div>
+<div class="carte"><span class="etiq">Activité 3 — Vrai ou faux</span><div class="scenario">Six affirmations à vérifier.</div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Comparer deux taux d&#x27;assurance suffit pour désigner le contrat le moins cher.</p><ul class="opts"><li><label id="vl0_1"><input type="radio" name="vf0" value="1"><span>Vrai</span></label></li><li><label id="vl0_0"><input type="radio" name="vf0" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv0"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Une prime calculée sur le capital initial est constante pendant toute la durée du prêt.</p><ul class="opts"><li><label id="vl1_1"><input type="radio" name="vf1" value="1"><span>Vrai</span></label></li><li><label id="vl1_0"><input type="radio" name="vf1" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv1"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Un contrat de groupe se calcule toujours sur le capital initial.</p><ul class="opts"><li><label id="vl2_1"><input type="radio" name="vf2" value="1"><span>Vrai</span></label></li><li><label id="vl2_0"><input type="radio" name="vf2" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv2"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">La délégation d&#x27;assurance est toujours plus avantageuse pour le client.</p><ul class="opts"><li><label id="vl3_1"><input type="radio" name="vf3" value="1"><span>Vrai</span></label></li><li><label id="vl3_0"><input type="radio" name="vf3" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv3"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Un client peut légitimement préférer un contrat de groupe tout en sachant qu&#x27;il paiera davantage.</p><ul class="opts"><li><label id="vl4_1"><input type="radio" name="vf4" value="1"><span>Vrai</span></label></li><li><label id="vl4_0"><input type="radio" name="vf4" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv4"></div></div><div style="margin:14px 0 0;padding-top:12px;border-top:1px solid #E8DCE5"><p class="enonce">Les garanties d&#x27;un contrat de groupe sont ajustables au cas par cas.</p><ul class="opts"><li><label id="vl5_1"><input type="radio" name="vf5" value="1"><span>Vrai</span></label></li><li><label id="vl5_0"><input type="radio" name="vf5" value="0"><span>Faux</span></label></li></ul><div class="fb" id="fv5"></div></div></div>
+ <div class="bilan" id="bilan">
+  <div class="tete" id="bilan-tete"><div class="pct" id="bilan-pct">0 %</div><div class="lib" id="bilan-lib"></div></div>
+  <div class="corps" id="bilan-corps"></div>
+ </div>
+ <div class="barre-actions">
+  <button class="principal" id="btn-valider">Vérifier mes réponses</button>
+  <button class="secondaire" id="btn-refaire">Refaire l'exercice</button>
+ </div>
+</div>
+<footer class="pied">TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+<script>
+(function(){
+  function libre(e){ var t=e.target; return t && (t.tagName==='TEXTAREA'||t.tagName==='INPUT'); }
+  ['copy','cut','contextmenu'].forEach(function(ev){
+    document.addEventListener(ev,function(e){ if(!libre(e)) e.preventDefault(); });
+  });
+  document.addEventListener('keydown',function(e){
+    if(libre(e)) return;
+    var k=(e.key||'').toLowerCase();
+    if((e.ctrlKey||e.metaKey) && ['c','x','a','s','p','u'].indexOf(k)>-1) e.preventDefault();
+  });
+})();
+function palier(p){
+  if(p>=90) return {lib:'Excellent', c:'#2F7A4F'};
+  if(p>=70) return {lib:'Validé', c:'#3F7A5E'};
+  if(p>=50) return {lib:'À consolider', c:'#B5852A'};
+  return {lib:'À retravailler', c:'#B23B3B'};
+}
+function afficherBilan(bon,total,texte){
+  var p = total? Math.round(bon*100/total):0, pa=palier(p);
+  document.getElementById('bilan-tete').style.background=pa.c;
+  document.getElementById('bilan-pct').textContent=p+' %';
+  document.getElementById('bilan-lib').textContent=pa.lib+' — '+bon+' / '+total;
+  document.getElementById('bilan-corps').innerHTML=texte;
+  var b=document.getElementById('bilan'); b.classList.add('on');
+  b.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+
+var JZ={"j1": "grp", "j2": "grp", "j3": "grp", "j4": "ind", "j5": "ind", "j6": "ind"}, JL={"j1": "Souscrit par la banque, l'emprunteur y adhère", "j2": "Tarification par tranche d'âge", "j3": "Garanties standardisées, identiques pour tous", "j4": "Tarif établi selon l'âge exact, la santé et la profession", "j5": "On parle de délégation d'assurance", "j6": "Deux entités distinctes à gérer"}, JE={"j1": "Contrat de groupe. C'est un contrat unique auquel chaque emprunteur adhère.", "j2": "Contrat de groupe : le risque est mutualisé, la tarification se fait par grandes tranches.", "j3": "Contrat de groupe. Le contrat individuel permet au contraire d'ajuster franchise, définition de l'incapacité et rachats d'exclusions.", "j4": "Contrat individuel. C'est ce qu'on appelle une tarification au cas par cas.", "j5": "Contrat individuel : la délégation désigne le choix d'un assureur extérieur plutôt que celui de la banque.", "j6": "Contrat individuel : l'assureur et le prêteur sont séparés, ce qui suppose de transmettre les justificatifs au bon endroit."}, ZL={"grp": "Le contrat de groupe", "ind": "Le contrat individuel"}, CS=[{"c": 3, "e": "La tarification se fait le plus souvent par tranche d'âge : tous les emprunteurs d'une même tranche paient le même taux, quel que soit leur état de santé ou leur métier.", "opts": ["Chaque emprunteur est tarifé selon son propre risque", "La prime est partagée entre l'emprunteur et la banque", "Les garanties sont partagées entre plusieurs assureurs", "Le risque est réparti sur l'ensemble des adhérents, avec une tarification par grandes tranches"]}, {"c": 1, "e": "Et elle dessert les profils favorables, qui paient pour le risque des autres. D'où la règle d'orientation : plus le profil est favorable, plus la délégation est intéressante.", "opts": ["Les emprunteurs jeunes et en bonne santé", "Les profils à risque : âge élevé, métier exposé, antécédents de santé", "Tous les emprunteurs de façon égale", "Uniquement les non-fumeurs"]}, {"c": 3, "e": "Sur capital initial, la prime est CONSTANTE. Sur capital restant dû, elle est DÉGRESSIVE. C'est le point aveugle de la comparaison.", "opts": ["Le taux nominal et le TAEG", "La quotité et la durée", "La mensualité et le coût total", "Le capital initial et le capital restant dû"]}, {"c": 0, "e": "Voilà pourquoi comparer deux taux d'assurance ne veut rien dire. Un taux ne se compare qu'à ASSIETTE ÉGALE — et l'assiette n'est presque jamais indiquée sur les documents commerciaux.", "opts": ["6 321 € : 15 000 € contre 8 679 €", "Aucun, le taux est identique", "750 €", "Cela dépend du taux du prêt"]}, {"c": 2, "e": "Et l'indicateur qui les agrège est le TAEG, puisque l'assurance exigée par le prêteur y entre. La question à poser tient en une phrase : quel est le coût total sur toute la durée du prêt ?", "opts": ["Les taux affichés", "Les cotisations de la première année", "Les coûts totaux sur toute la durée du prêt", "Le nombre de garanties incluses"]}, {"c": 1, "e": "La règle d'orientation n'est qu'une orientation : elle ne dispense jamais de comparer réellement. Un profil moyennement dégradé peut encore gagner à la délégation grâce à l'assiette dégressive.", "opts": ["Oui systématiquement, la délégation est toujours moins chère", "Son profil est plutôt protégé par la mutualisation, mais il faut faire chiffrer pour en être sûr", "Non, la délégation lui est interdite", "Il doit attendre la fin de son prêt"]}, {"c": 0, "e": "L'ASSIETTE PEUT COMPENSER UN TAUX PLUS ÉLEVÉ. Le point de bascule se situe ici autour de 0,90 %. C'est exactement pour cela qu'on ne compare jamais des taux.", "opts": ["Le contrat individuel : 19 672 € contre 26 000 €, malgré un taux affiché supérieur", "Le contrat de groupe, son taux est plus bas", "Ils reviennent au même", "Impossible à déterminer"]}, {"c": 3, "e": "Ce module 3 compare deux objets. Le module 4 traitera comment et quand on peut passer de l'un à l'autre — ce qui rend la comparaison utile.", "opts": ["La comparaison entre contrat groupe et contrat individuel", "Les garanties et les exclusions", "La tarification du risque", "Le DROIT de choisir son assurance et de la changer, de la loi Lagarde à la loi Lemoine"]}], VF=[{"r": false, "e": "Faux, et c'est le cœur du module. Un taux ne se compare qu'à assiette égale. À taux rigoureusement identique de 0,30 %, l'écart de coût total atteint 6 321 € selon que la prime se calcule sur le capital initial ou sur le capital restant dû.", "ref": "le point aveugle"}, {"r": true, "e": "Exact. L'emprunteur paie jusqu'au dernier mois une prime calculée sur un capital qu'il a en grande partie remboursé. Sur capital restant dû, la prime est au contraire dégressive.", "ref": "les deux assiettes"}, {"r": false, "e": "Faux. C'est une TENDANCE DE MARCHÉ, non une règle : certains contrats de groupe se calculent sur le capital restant dû, et l'inverse existe aussi. C'est précisément pour cela qu'il faut vérifier l'assiette au cas par cas.", "ref": "tendance, pas règle"}, {"r": false, "e": "Faux. Elle avantage les profils favorables, mais le contrat de groupe protège les profils dégradés : sur l'exemple du module, un artisan de 52 ans avec antécédent paie 5 822 € de moins en contrat de groupe.", "ref": "la règle d'orientation"}, {"r": true, "e": "Exact. Les formalités sont plus simples et la gestion se fait auprès d'un interlocuteur unique. Votre rôle n'est pas de recommander systématiquement la délégation : c'est de faire en sorte que le choix soit éclairé.", "ref": "les autres différences"}, {"r": false, "e": "Faux. Elles sont standardisées et identiques pour tous. C'est le contrat individuel qui permet d'ajuster la durée de franchise, la définition de l'incapacité ou le rachat d'exclusions — notions vues au module 2.", "ref": "les garanties"}];
+var NJ=Object.keys(JZ).length, valide=false, actif=null;
+var TOTAL = NJ + CS.length + VF.length;
+function placesJ(){ return document.querySelectorAll('.zone .depot .jeton').length; }
+function progresse(){
+  var n = placesJ();
+  for(var i=0;i<CS.length;i++){ if(document.querySelector('input[name="ca'+i+'"]:checked')) n++; }
+  for(var m=0;m<VF.length;m++){ if(document.querySelector('input[name="vf'+m+'"]:checked')) n++; }
+  document.getElementById('jauge').style.width = Math.round(n*100/TOTAL)+'%';
+  document.getElementById('compteur').textContent = n+' / '+TOTAL+' réponses';
+  document.getElementById('btn-valider').disabled = (n<TOTAL) || (placesJ()!==NJ) || valide;
+}
+document.querySelectorAll('input[type=radio]').forEach(function(x){ x.addEventListener('change', progresse); });
+function deselect(){ if(actif){ actif.classList.remove('actif'); actif=null; } }
+function deposer(j,c){ if(valide) return; c.appendChild(j); deselect(); progresse(); }
+var res=document.getElementById('reserve');
+document.querySelectorAll('.jeton').forEach(function(j){
+  j.addEventListener('click', function(e){
+    if(valide) return; e.stopPropagation();
+    if(actif && actif!==j){
+      var c=j.parentElement;
+      if(c.classList.contains('depot')||c.classList.contains('reserve')){ deposer(actif,c); return; }
+    }
+    if(j.parentElement.classList.contains('depot')){ deposer(j,res); return; }
+    if(actif===j){ deselect(); return; }
+    deselect(); actif=j; j.classList.add('actif');
+  });
+  j.addEventListener('dragstart', function(e){
+    if(valide){ e.preventDefault(); return; }
+    actif=j; e.dataTransfer.setData('text/plain', j.dataset.id);
+  });
+});
+document.querySelectorAll('.zone').forEach(function(z){
+  var dep=z.querySelector('.depot');
+  z.addEventListener('dragover', function(e){ if(!valide){ e.preventDefault(); z.classList.add('survol'); } });
+  z.addEventListener('dragleave', function(){ z.classList.remove('survol'); });
+  z.addEventListener('drop', function(e){ e.preventDefault(); z.classList.remove('survol'); if(actif) deposer(actif,dep); });
+  z.addEventListener('click', function(){ if(actif) deposer(actif,dep); });
+});
+res.addEventListener('dragover', function(e){ if(!valide) e.preventDefault(); });
+res.addEventListener('drop', function(e){ e.preventDefault(); if(actif) deposer(actif,res); });
+res.addEventListener('click', function(){ if(actif) deposer(actif,res); });
+document.body.addEventListener('click', deselect);
+
+document.getElementById('btn-valider').addEventListener('click', function(e){
+  e.stopPropagation();
+  if(valide) return; valide=true; deselect();
+  var bon=0, bonJ=0, li='';
+  Object.keys(JZ).forEach(function(id){
+    var j=document.querySelector('.jeton[data-id="'+id+'"]');
+    var z=j.closest('.zone'), juste = z && z.dataset.zone===JZ[id];
+    j.classList.add(juste?'bon':'faux'); j.setAttribute('draggable','false');
+    if(juste) bonJ++; else li += '<li><b>'+JL[id]+'</b> → '+ZL[JZ[id]]+'. '+JE[id]+'</li>';
+  });
+  bon += bonJ;
+  var ft=document.getElementById('fbT');
+  ft.innerHTML='<span class="verdict">'+(bonJ===NJ?'✓ Les six caractéristiques sont bien rattachées':'✗ '+bonJ+' / '+NJ+' bien rattachées')+'</span>'
+    + (li ? '<b>À corriger :</b><ul style="margin:8px 0 0;padding-left:20px">'+li+'</ul>'
+          : 'Le groupe MUTUALISE et standardise · l\'individuel TARIFE AU CAS PAR CAS et personnalise.');
+  ft.className='fb on '+(bonJ===NJ?'j':'n');
+  for(var i=0;i<CS.length;i++){
+    var ch=document.querySelector('input[name="ca'+i+'"]:checked');
+    var idx=ch?parseInt(ch.value,10):-1, juste3=(idx===CS[i].c);
+    if(juste3) bon++;
+    document.getElementById('cl'+i+'_'+CS[i].c).classList.add('bonne');
+    if(!juste3 && idx>=0) document.getElementById('cl'+i+'_'+idx).classList.add('mauvaise');
+    document.querySelectorAll('input[name="ca'+i+'"]').forEach(function(r){ r.disabled=true; });
+    var f3=document.getElementById('fca'+i);
+    var h3='<span class="verdict">'+(juste3?'✓ Exact':'✗ Inexact')+'</span>';
+    if(!juste3) h3 += '<div style="margin-bottom:6px"><b>Réponse attendue :</b> '+CS[i].opts[CS[i].c]+'</div>';
+    f3.innerHTML = h3 + CS[i].e;
+    f3.className='fb on '+(juste3?'j':'n');
+  }
+  for(var m=0;m<VF.length;m++){
+    var ch2=document.querySelector('input[name="vf'+m+'"]:checked');
+    var rep=ch2?(ch2.value==='1'):null, juste4=(rep===VF[m].r);
+    if(juste4) bon++;
+    document.getElementById('vl'+m+'_'+(VF[m].r?1:0)).classList.add('bonne');
+    if(!juste4 && ch2) document.getElementById('vl'+m+'_'+ch2.value).classList.add('mauvaise');
+    document.querySelectorAll('input[name="vf'+m+'"]').forEach(function(r){ r.disabled=true; });
+    var f4=document.getElementById('fv'+m);
+    f4.innerHTML='<span class="verdict">'+(juste4?'✓ Exact':'✗ Inexact')+'</span>'+VF[m].e
+               +'<span class="ref">'+VF[m].ref+'</span>';
+    f4.className='fb on '+(juste4?'j':'n');
+  }
+  document.getElementById('btn-valider').disabled=true;
+  document.getElementById('btn-valider').textContent='Atelier validé';
+  afficherBilan(bon, TOTAL,
+    'Cet exercice n\'est pas noté et ne laisse aucune trace : refaites-le autant de fois que nécessaire. '
+    + 'Les repères du module : <b>le groupe MUTUALISE — il protège les profils dégradés et dessert les profils '
+    + 'favorables</b> · <b>deux assiettes existent : capital initial (prime constante) et capital restant dû '
+    + '(prime dégressive)</b> · <b>à taux identique, l\'assiette vaut 6 321 € d\'écart</b> · et surtout <b>on '
+    + 'ne compare jamais des taux, on compare des COÛTS TOTAUX</b>. Quand les trois activités passent sans '
+    + 'hésitation, enchaînez sur le <b>QCM du module 3</b>.');
+});
+progresse();
+
+document.getElementById('btn-refaire').addEventListener('click',function(){ location.reload(); });
+</script></body></html>
